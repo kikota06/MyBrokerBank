@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from securebroker.domain.errors import ValidationError
+from mybrokerbank.domain.errors import ValidationError
 
 CURRENCY = "EUR"
 

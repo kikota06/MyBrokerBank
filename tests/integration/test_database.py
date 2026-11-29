@@ -2,8 +2,8 @@ import sqlite3
 
 import pytest
 
-from securebroker.db import remember_nonce, transaction
-from securebroker.domain.errors import NonceReuseError
+from mybrokerbank.db import remember_nonce, transaction
+from mybrokerbank.domain.errors import NonceReuseError
 
 EXPECTED_TABLES = {"users", "portfolios", "orders", "used_nonces"}
 INSERT_NONCE = "INSERT INTO used_nonces (key_id, nonce) VALUES ('k', x'01')"

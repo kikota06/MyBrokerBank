@@ -3,9 +3,9 @@ import sqlite3
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from securebroker.auth import login, register
-from securebroker.crypto import hash_password, new_signing_keypair, verify_password
-from securebroker.domain.errors import (
+from mybrokerbank.auth import login, register
+from mybrokerbank.crypto import hash_password, new_signing_keypair, verify_password
+from mybrokerbank.domain.errors import (
     AuthenticationError,
     DecryptionError,
     SecurityError,

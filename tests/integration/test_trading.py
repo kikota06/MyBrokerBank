@@ -3,9 +3,9 @@ from dataclasses import replace
 
 import pytest
 
-from securebroker import service
-from securebroker.auth import login, register
-from securebroker.domain.errors import (
+from mybrokerbank import service
+from mybrokerbank.auth import login, register
+from mybrokerbank.domain.errors import (
     DecryptionError,
     InsufficientFundsError,
     InsufficientPositionError,
@@ -16,9 +16,9 @@ from securebroker.domain.errors import (
     UnknownSymbolError,
     ValidationError,
 )
-from securebroker.domain.money import Money
-from securebroker.domain.order import Order, Side
-from securebroker.service import (
+from mybrokerbank.domain.money import Money
+from mybrokerbank.domain.order import Order, Side
+from mybrokerbank.service import (
     Session,
     buy,
     execute_order,
@@ -249,7 +249,7 @@ def test_nonce_collision_is_detected_and_nothing_changes(
     db: sqlite3.Connection, alice: Session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # Simulamos un generador aleatorio roto que siempre devuelve el mismo nonce.
-    monkeypatch.setattr("securebroker.crypto.urandom", lambda n: b"\x00" * n)
+    monkeypatch.setattr("mybrokerbank.crypto.urandom", lambda n: b"\x00" * n)
     before = snapshot(db)
     with pytest.raises(NonceReuseError):
         buy(db, alice, "AAPL", 1)  # la orden y la cartera nueva usarían el mismo nonce

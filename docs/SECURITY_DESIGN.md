@@ -37,7 +37,7 @@ DEK ──AES-GCM──► cartera e historial cifrados  (BD)
 
 ## AAD
 
-`securebroker:v1:<tipo_registro>:<dueño>` (`crypto.aad`) vincula cada ciphertext a su tipo
+`mybrokerbank:v1:<tipo_registro>:<dueño>` (`crypto.aad`) vincula cada ciphertext a su tipo
 y propietario; moverlo a otra columna u otro usuario hace fallar el tag. Las claves
 envueltas usan `dek:<username>` y `signing-key:<username>`.
 

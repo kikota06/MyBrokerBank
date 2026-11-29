@@ -7,9 +7,9 @@ from collections.abc import Iterator
 
 import pytest
 
-from securebroker.config import PRICES
-from securebroker.db import IN_MEMORY, connect
-from securebroker.domain.market import PriceCatalog
+from mybrokerbank.config import PRICES
+from mybrokerbank.db import IN_MEMORY, connect
+from mybrokerbank.domain.market import PriceCatalog
 
 
 @pytest.fixture

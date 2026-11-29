@@ -5,7 +5,7 @@ La regla es que **la lógica de negocio no sabe nada de criptografía, base de d
 interfaz**, de modo que cada parte se puede probar y explicar por separado.
 
 ```text
-src/securebroker/
+src/mybrokerbank/
 ├── domain/        # Reglas de negocio puras (solo stdlib, sin I/O)
 │   ├── money.py       # Money: céntimos enteros, nunca float
 │   ├── order.py       # Order: orden inmutable + bytes canónicos que se firman

@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
 
-from securebroker.domain.errors import ValidationError
-from securebroker.domain.money import Money
+from mybrokerbank.domain.errors import ValidationError
+from mybrokerbank.domain.money import Money
 
 
 class Side(StrEnum):

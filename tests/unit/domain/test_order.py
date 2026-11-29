@@ -4,9 +4,9 @@ from datetime import UTC, datetime
 
 import pytest
 
-from securebroker.domain.errors import ValidationError
-from securebroker.domain.money import Money
-from securebroker.domain.order import Order, Side
+from mybrokerbank.domain.errors import ValidationError
+from mybrokerbank.domain.money import Money
+from mybrokerbank.domain.order import Order, Side
 
 FIXED_NOW = datetime(2026, 11, 20, 12, 0, 0, tzinfo=UTC)
 

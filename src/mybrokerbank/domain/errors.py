@@ -4,14 +4,14 @@ Los mensajes nunca deben incluir secretos (contraseñas, claves, plaintext).
 """
 
 
-class SecureBrokerError(Exception):
-    """Raíz de todos los errores controlados de SecureBroker."""
+class MyBrokerBankError(Exception):
+    """Raíz de todos los errores controlados de MyBrokerBank."""
 
 
 # --- Validación de entradas y reglas de negocio ---------------------------------
 
 
-class ValidationError(SecureBrokerError):
+class ValidationError(MyBrokerBankError):
     """Entrada inválida (cantidad, ticker, formato...)."""
 
 
@@ -34,7 +34,7 @@ class UserAlreadyExistsError(ValidationError):
 # --- Seguridad: siempre provocan fallo seguro (sin cambios de estado) ------------
 
 
-class SecurityError(SecureBrokerError):
+class SecurityError(MyBrokerBankError):
     """Fallo de una verificación criptográfica o de autorización."""
 
 

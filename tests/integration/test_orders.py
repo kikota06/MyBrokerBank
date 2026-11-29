@@ -3,11 +3,11 @@ from dataclasses import replace
 
 import pytest
 
-from securebroker.auth import login, register
-from securebroker.domain.errors import SignatureVerificationError
-from securebroker.domain.money import Money
-from securebroker.domain.order import Order, Side
-from securebroker.service import Session, sign_order, verify_order
+from mybrokerbank.auth import login, register
+from mybrokerbank.domain.errors import SignatureVerificationError
+from mybrokerbank.domain.money import Money
+from mybrokerbank.domain.order import Order, Side
+from mybrokerbank.service import Session, sign_order, verify_order
 
 
 def new_session(db: sqlite3.Connection, username: str) -> Session:

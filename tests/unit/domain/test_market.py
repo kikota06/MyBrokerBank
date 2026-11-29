@@ -1,8 +1,8 @@
 import pytest
 
-from securebroker.domain.errors import UnknownSymbolError
-from securebroker.domain.market import PriceCatalog
-from securebroker.domain.money import Money
+from mybrokerbank.domain.errors import UnknownSymbolError
+from mybrokerbank.domain.market import PriceCatalog
+from mybrokerbank.domain.money import Money
 
 
 def test_normalizes_ticker(catalog: PriceCatalog) -> None:

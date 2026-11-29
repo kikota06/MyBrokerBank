@@ -1,4 +1,4 @@
-# SecureBroker
+# MyBrokerBank
 
 Bróker de inversión **simulado** y local (práctica final de Criptografía y Seguridad
 Informática, UC3M). Sin dinero real, sin cotizaciones en directo y sin APIs externas.
@@ -27,14 +27,14 @@ pip install -e .
 ## Uso
 
 ```bash
-python -m securebroker           # aplicación interactiva (registro, login, comprar, vender...)
-python -m securebroker --debug   # igual, mostrando algoritmo y longitudes de cada operación
-python -m securebroker prices    # lista los precios ficticios
-python -m securebroker inspect   # muestra la BD tal como la vería un atacante
+python -m mybrokerbank           # aplicación interactiva (registro, login, comprar, vender...)
+python -m mybrokerbank --debug   # igual, mostrando algoritmo y longitudes de cada operación
+python -m mybrokerbank prices    # lista los precios ficticios
+python -m mybrokerbank inspect   # muestra la BD tal como la vería un atacante
 ```
 
-La base de datos se crea en `data/securebroker.db` (ignorada por git). Puede cambiarse
-con la variable de entorno `SECUREBROKER_DB`.
+La base de datos se crea en `data/mybrokerbank.db` (ignorada por git). Puede cambiarse
+con la variable de entorno `MYBROKERBANK_DB`.
 
 ## Calidad
 
@@ -47,7 +47,7 @@ ruff format .    # formateo
 ## Estructura
 
 ```text
-src/securebroker/
+src/mybrokerbank/
 ├── domain/      # Reglas de negocio puras (Money, Order, Portfolio, errores)
 ├── crypto.py    # Argon2id, AES-256-GCM, Ed25519
 ├── auth.py      # Registro e inicio de sesión

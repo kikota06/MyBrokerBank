@@ -222,7 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# SecureBroker: datos locales y material sensible (nunca al repositorio)
+# MyBrokerBank: datos locales y material sensible (nunca al repositorio)
 data/
 *.db
 *.sqlite

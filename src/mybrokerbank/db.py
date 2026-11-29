@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from importlib import resources
 from pathlib import Path
 
-from securebroker.domain.errors import NonceReuseError
+from mybrokerbank.domain.errors import NonceReuseError
 
 IN_MEMORY = ":memory:"
 

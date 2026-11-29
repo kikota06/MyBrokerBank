@@ -1,7 +1,7 @@
 import pytest
 
-from securebroker.domain.errors import ValidationError
-from securebroker.domain.money import Money
+from mybrokerbank.domain.errors import ValidationError
+from mybrokerbank.domain.money import Money
 
 
 def test_formats_amount_in_euros() -> None:

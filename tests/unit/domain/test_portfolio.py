@@ -1,9 +1,9 @@
 import pytest
 
-from securebroker.domain.errors import InsufficientFundsError, InsufficientPositionError
-from securebroker.domain.money import Money
-from securebroker.domain.order import Order, Side
-from securebroker.domain.portfolio import Portfolio
+from mybrokerbank.domain.errors import InsufficientFundsError, InsufficientPositionError
+from mybrokerbank.domain.money import Money
+from mybrokerbank.domain.order import Order, Side
+from mybrokerbank.domain.portfolio import Portfolio
 
 
 def order(side: Side, quantity: int, price_cents: int = 10_000) -> Order:

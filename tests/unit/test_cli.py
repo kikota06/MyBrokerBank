@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from securebroker import cli, config
-from securebroker.auth import login
-from securebroker.db import connect
+from mybrokerbank import cli, config
+from mybrokerbank.auth import login
+from mybrokerbank.db import connect
 
 
 def test_prices_command_lists_fictional_symbols(capsys: pytest.CaptureFixture[str]) -> None:

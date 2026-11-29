@@ -4,10 +4,10 @@ Preparación (una vez):
 
 ```powershell
 .venv\Scripts\Activate.ps1
-Remove-Item data\securebroker.db -ErrorAction SilentlyContinue   # empezar de cero
+Remove-Item data\mybrokerbank.db -ErrorAction SilentlyContinue   # empezar de cero
 ```
 
-## 1. Uso normal (`python -m securebroker --debug`)
+## 1. Uso normal (`python -m mybrokerbank --debug`)
 
 Con `--debug` cada operación criptográfica muestra su algoritmo, longitudes y resultado
 (nunca claves). Sin la opción, el menú es el mismo pero sin esas líneas.
@@ -26,7 +26,7 @@ Con `--debug` cada operación criptográfica muestra su algoritmo, longitudes y 
 ## 2. Lo que vería un atacante que roba la BD
 
 ```powershell
-python -m securebroker inspect
+python -m mybrokerbank inspect
 ```
 
 Solo hashes Argon2id (con sal y parámetros visibles), claves envueltas de 48 B
@@ -56,7 +56,7 @@ pytest -m security -v
 Con la sesión de `alice` cerrada, alterar un byte de su cartera:
 
 ```powershell
-python -c "import sqlite3; c=sqlite3.connect('data/securebroker.db'); b=bytearray(c.execute('select encrypted_payload from portfolios where user_id=1').fetchone()[0]); b[0]^=1; c.execute('update portfolios set encrypted_payload=? where user_id=1',(bytes(b),)); c.commit()"
+python -c "import sqlite3; c=sqlite3.connect('data/mybrokerbank.db'); b=bytearray(c.execute('select encrypted_payload from portfolios where user_id=1').fetchone()[0]); b[0]^=1; c.execute('update portfolios set encrypted_payload=? where user_id=1',(bytes(b),)); c.commit()"
 ```
 
 Entrar como `alice` → **[1] Cartera** → `[SEGURIDAD] Operación rechazada: Datos cifrados

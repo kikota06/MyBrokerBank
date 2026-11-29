@@ -1,6 +1,6 @@
 import pytest
 
-from securebroker.crypto import (
+from mybrokerbank.crypto import (
     aad,
     decrypt,
     derive_kek,
@@ -12,7 +12,7 @@ from securebroker.crypto import (
     sign,
     verify_signature,
 )
-from securebroker.domain.errors import DecryptionError, SignatureVerificationError
+from mybrokerbank.domain.errors import DecryptionError, SignatureVerificationError
 
 AAD = aad("portfolio", "alice")
 SECRET = b"saldo: 10000 EUR"

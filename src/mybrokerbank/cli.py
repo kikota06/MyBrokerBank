@@ -1,4 +1,4 @@
-"""Interfaz de línea de comandos de SecureBroker. Sin lógica de negocio ni criptografía."""
+"""Interfaz de línea de comandos de MyBrokerBank. Sin lógica de negocio ni criptografía."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ import sys
 from collections.abc import Sequence
 from getpass import getpass
 
-from securebroker import __version__, config
-from securebroker.auth import login, register
-from securebroker.db import connect
-from securebroker.domain.errors import SecureBrokerError, SecurityError
-from securebroker.service import CATALOG, Session, buy, history, load_portfolio, sell
+from mybrokerbank import __version__, config
+from mybrokerbank.auth import login, register
+from mybrokerbank.db import connect
+from mybrokerbank.domain.errors import MyBrokerBankError, SecurityError
+from mybrokerbank.service import CATALOG, Session, buy, history, load_portfolio, sell
 
 USER_MENU = "[1] Cartera  [2] Comprar  [3] Vender  [4] Historial  [5] Precios  [9] Cerrar sesión"
 GUEST_MENU = "[1] Registrarse  [2] Iniciar sesión  [0] Salir"
@@ -21,7 +21,7 @@ GUEST_MENU = "[1] Registrarse  [2] Iniciar sesión  [0] Salir"
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="securebroker",
+        prog="mybrokerbank",
         description="Bróker de inversión SIMULADO (práctica académica, sin dinero real).",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -42,7 +42,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "prices":
         _print_prices()
         return 0
-    crypto_log = logging.getLogger("securebroker.crypto")
+    crypto_log = logging.getLogger("mybrokerbank.crypto")
     handler = logging.StreamHandler(sys.stdout)  # stdout: intercalado con el menú
     handler.setFormatter(logging.Formatter("    [debug] %(message)s"))
     if args.debug:
@@ -64,7 +64,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def _menu(connection: sqlite3.Connection) -> None:
-    print("SecureBroker — bróker SIMULADO, sin dinero real.")
+    print("MyBrokerBank — bróker SIMULADO, sin dinero real.")
     session: Session | None = None
     while True:
         print(f"\n{GUEST_MENU if session is None else f'({session.username}) {USER_MENU}'}")
@@ -97,7 +97,7 @@ def _menu(connection: sqlite3.Connection) -> None:
                 print("Sesión cerrada.")
         except SecurityError as error:
             print(f"[SEGURIDAD] Operación rechazada: {error}")
-        except SecureBrokerError as error:
+        except MyBrokerBankError as error:
             print(f"Error: {error}")
 
 
@@ -105,7 +105,7 @@ def _read_quantity() -> int:
     try:
         return int(input("Cantidad: "))
     except ValueError:
-        raise SecureBrokerError("La cantidad debe ser un número entero.") from None
+        raise MyBrokerBankError("La cantidad debe ser un número entero.") from None
 
 
 def _describe(order) -> str:

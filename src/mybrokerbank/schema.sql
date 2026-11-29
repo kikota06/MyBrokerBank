@@ -1,4 +1,4 @@
--- Esquema de SecureBroker. Ningún secreto se almacena en claro.
+-- Esquema de MyBrokerBank. Ningún secreto se almacena en claro.
 
 CREATE TABLE IF NOT EXISTS users (
     id                    INTEGER PRIMARY KEY AUTOINCREMENT,

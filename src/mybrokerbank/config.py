@@ -9,9 +9,9 @@ import os
 from pathlib import Path
 from types import MappingProxyType
 
-from securebroker.domain.money import Money
+from mybrokerbank.domain.money import Money
 
-DATABASE_PATH = Path(os.environ.get("SECUREBROKER_DB", Path("data") / "securebroker.db"))
+DATABASE_PATH = Path(os.environ.get("MYBROKERBANK_DB", Path("data") / "mybrokerbank.db"))
 
 INITIAL_BALANCE = Money(1_000_000)  # 10.000,00 EUR
 

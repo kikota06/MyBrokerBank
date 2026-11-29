@@ -17,7 +17,7 @@ from cryptography.exceptions import InvalidSignature, InvalidTag
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from securebroker.domain.errors import DecryptionError, SignatureVerificationError
+from mybrokerbank.domain.errors import DecryptionError, SignatureVerificationError
 
 log = logging.getLogger(__name__)
 
@@ -86,7 +86,7 @@ def new_aes_key() -> bytes:
 
 def aad(record_type: str, owner: str, record_id: str = "") -> bytes:
     """Datos asociados: atan el ciphertext a su tipo, dueño y registro (moverlo rompe el tag)."""
-    return f"securebroker:v1:{record_type}:{owner}:{record_id}".encode()
+    return f"mybrokerbank:v1:{record_type}:{owner}:{record_id}".encode()
 
 
 def encrypt(key: bytes, plaintext: bytes, associated_data: bytes) -> tuple[bytes, bytes]:

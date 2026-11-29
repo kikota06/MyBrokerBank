@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 import sqlite3
 
-from securebroker.config import INITIAL_BALANCE
-from securebroker.crypto import (
+from mybrokerbank.config import INITIAL_BALANCE
+from mybrokerbank.crypto import (
     aad,
     decrypt,
     derive_kek,
@@ -18,15 +18,15 @@ from securebroker.crypto import (
     public_key_of,
     verify_password,
 )
-from securebroker.db import transaction
-from securebroker.domain.errors import (
+from mybrokerbank.db import transaction
+from mybrokerbank.domain.errors import (
     AuthenticationError,
     SecurityError,
     UserAlreadyExistsError,
     ValidationError,
 )
-from securebroker.domain.portfolio import Portfolio
-from securebroker.service import Session, save_portfolio
+from mybrokerbank.domain.portfolio import Portfolio
+from mybrokerbank.service import Session, save_portfolio
 
 MIN_PASSWORD_LENGTH = 15  # NIST SP 800-63B-4: contraseña como único factor
 # Sin ':' (separador del AAD) ni espacios: el nombre forma parte de los datos autenticados.

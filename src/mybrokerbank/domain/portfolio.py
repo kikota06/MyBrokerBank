@@ -6,9 +6,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
-from securebroker.domain.errors import InsufficientFundsError, InsufficientPositionError
-from securebroker.domain.money import Money
-from securebroker.domain.order import Order, Side
+from mybrokerbank.domain.errors import InsufficientFundsError, InsufficientPositionError
+from mybrokerbank.domain.money import Money
+from mybrokerbank.domain.order import Order, Side
 
 
 @dataclass(frozen=True, slots=True)

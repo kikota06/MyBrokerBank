@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from types import MappingProxyType
 
-from securebroker.domain.errors import UnknownSymbolError
-from securebroker.domain.money import Money
+from mybrokerbank.domain.errors import UnknownSymbolError
+from mybrokerbank.domain.money import Money
 
 
 class PriceCatalog:

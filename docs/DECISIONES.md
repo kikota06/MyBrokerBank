@@ -18,7 +18,7 @@ Complementa a [SECURITY_DESIGN.md](SECURITY_DESIGN.md) (qué se usa) explicando 
 | 5 | Cifrado simétrico | AES-256-GCM | ChaCha20-Poly1305 |
 | 6 | Integridad | Tag AEAD, sin HMAC | AES-CBC + HMAC |
 | 7 | Nonces | 96 bits aleatorios + tabla `used_nonces` (solo DEK) | Contador persistente |
-| 8 | AAD | `securebroker:v1:<tipo>:<usuario>:<id>` | Sin AAD |
+| 8 | AAD | `mybrokerbank:v1:<tipo>:<usuario>:<id>` | Sin AAD |
 | 9 | Firma | Ed25519 | ECDSA P-256 / RSA-PSS |
 | 10 | Qué se firma | JSON canónico | Concatenar texto / pickle |
 | 11 | Anti-replay | `order_id` UUID4 comprobado + `PRIMARY KEY` | Timestamp con ventana |
@@ -171,14 +171,14 @@ textos en claro y permiten recuperar la clave de autenticación y **falsificar t
 
 ## 8. AAD (datos asociados)
 
-Formato: `securebroker:v1:<tipo>:<usuario>:<id>` (`crypto.aad`).
+Formato: `mybrokerbank:v1:<tipo>:<usuario>:<id>` (`crypto.aad`).
 
 | Tipo | AAD |
 |---|---|
-| DEK envuelta | `securebroker:v1:dek:alice:` |
-| Clave privada envuelta | `securebroker:v1:signing-key:alice:` |
-| Cartera | `securebroker:v1:portfolio:alice:` |
-| Orden | `securebroker:v1:order:alice:<order_id>` |
+| DEK envuelta | `mybrokerbank:v1:dek:alice:` |
+| Clave privada envuelta | `mybrokerbank:v1:signing-key:alice:` |
+| Cartera | `mybrokerbank:v1:portfolio:alice:` |
+| Orden | `mybrokerbank:v1:order:alice:<order_id>` |
 
 **Por qué:** sin AAD, alguien con acceso a la BD puede mover un ciphertext auténtico a otro
 sitio (la cartera de A en la fila de B, una orden en la fila de otra). Con AAD, el tag falla.
@@ -341,11 +341,11 @@ así se evita una importación circular.
 ## 21. Interfaz: CLI + `inspect`
 
 El enunciado no pide interfaz gráfica y la defensa puntúa la criptografía. La CLI solo pregunta
-y muestra; toda la lógica está en `auth` y `service`. `python -m securebroker inspect` muestra
+y muestra; toda la lógica está en `auth` y `service`. `python -m mybrokerbank inspect` muestra
 la BD como la vería un atacante: sirve para las capturas de la memoria y para la demo.
 
 **`--debug`:** el enunciado recomienda mostrar en un log el algoritmo y la longitud de clave de
-cada operación. Con `python -m securebroker --debug`, `crypto.py` registra (con `logging`) cada
+cada operación. Con `python -m mybrokerbank --debug`, `crypto.py` registra (con `logging`) cada
 hash, derivación, cifrado, descifrado, firma y verificación, con sus longitudes de clave, nonce,
 tag y firma y su resultado (OK / RECHAZADO). Nunca registra claves, contraseñas ni datos en
 claro (lo comprueba un test). Sin la opción, no se muestra nada.
