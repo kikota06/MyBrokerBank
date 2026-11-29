@@ -1,4 +1,4 @@
-# SecureBroker
+# MyBrokerSecure
 
 Bróker de inversión **simulado** y local (práctica final de Criptografía y Seguridad
 Informática, UC3M). Sin dinero real, sin cotizaciones en directo y sin APIs externas.
